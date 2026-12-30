@@ -1,0 +1,36 @@
+# 內容取自 originalUrl。活動原名為 Meetup，本站依主辦團隊決定統一改稱 Symposium。
+order: 202606
+edition: "2026"
+menuLabel: { zh: 2026 夏季, en: 2026 Summer }   # 上方選單顯示的名稱
+status: completed
+
+intro:
+  - zh: 由台灣大學人工智慧頂尖研究中心 (NTU AI-CoRE) 舉辦的「NTU AI-CoRE ML Top Conference Symposium」，希望串連台大各 AI 相關實驗室的研究能量，打造一個分享研究成果與交流學術經驗的平台。
+    en: Hosted by NTU AI-CoRE, the ML Top Conference Symposium set out to connect AI labs across National Taiwan University and give them a place to share research and academic experience.
+  - zh: 本次活動邀請多位於 ICLR、NeurIPS、ICML 發表論文的研究者擔任講者，分享最新研究成果。此外，我們特別規劃一小時的 Panel Session，邀請作者們共同分享研究歷程與投稿經驗，帶來第一手的心得與建議。
+    en: Speakers who had published at ICLR, NeurIPS and ICML presented their latest work. In a one-hour panel session, authors talked about their research and submission experience and offered first-hand advice.
+  - zh: 活動最後將舉辦 After Party，現場將有披薩以及其他食物，提供與會者自由交流的機會，促進跨實驗室、跨領域的互動與合作。無論您是希望了解最新 AI 研究趨勢、汲取頂會投稿經驗，或是拓展研究人脈，都誠摯邀請您一同參與這場交流盛會。
+    en: The day ended with an after party with pizza and other food, where participants could talk freely and meet people from other labs and fields.
+
+date: 2026-06-26
+start: "13:00"
+end: "21:00"
+venue:
+  name:
+    zh: 臺灣大學資訊工程德田館
+    en: CSIE Der-Tian Hall, National Taiwan University
+  room:
+    zh: 103（After party 在 601）
+    en: 103 (after party in 601)
+
+notes:
+  - zh: 本活動為非公開活動。您的實驗室所屬身分將於填寫表單及現場報到時進行查驗，且您的姓名與實驗室名稱亦會印製於活動識別證上。
+    en: This was a closed event. Lab membership was checked on the registration form and at check-in, and name badges showed each participant's name and lab.
+  - zh: 本活動中，論文分享和論壇主要會以中文進行。
+    en: Paper talks and the panel were mainly in Mandarin.
+
+contact:
+  name: 尤同學
+  email: ie71325@gmail.com
+
+originalUrl: https://sites.google.com/view/ml-top-conference-meet-up/home

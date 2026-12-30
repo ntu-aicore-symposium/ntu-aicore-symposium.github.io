@@ -1,0 +1,15 @@
+---
+import { FULL_NAME, href, ui, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<footer class="gutter bg-main py-8 text-bg">
+  <div class="flex flex-wrap justify-between gap-x-10 gap-y-4">
+    <p class="font-bold" lang="en">{FULL_NAME}</p>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 [&_a]:underline [&_a]:decoration-1 [&_a:hover]:text-bg [&_a:hover]:decoration-2 [&_:focus-visible]:outline-bg">
+      <li><a href={href(lang, 'about')}>{t.about}</a></li>
+      <li><a href={href(lang, 'archive')}>{t.past}</a></li>
+    </ul>
+  </div>
+</footer>

@@ -1,0 +1,34 @@
+---
+import { formatDate, NAME, pick, ui, type Lang } from '../lib/i18n';
+import { registrationUrl, type Edition } from '../lib/editions';
+import T from './T.astro';
+interface Props { edition: Edition; lang: Lang }
+const { edition, lang } = Astro.props;
+const t = ui[lang];
+const { event } = edition;
+const [status, detail] = t.status[event.status];
+const register = registrationUrl(edition);
+const time = [event.start, event.end].filter(Boolean).join('–');
+---
+<section class="gutter py-[clamp(2.25rem,6vw,5.5rem)]">
+  <h1 class="flex flex-col">
+    <span class="mb-[0.8em] text-[clamp(1.25rem,2.4vw,1.875rem)] leading-tight font-bold">NTU AI-CoRE{lang === 'zh' ? '，' : ', '}{pick(event.edition, lang)}</span>
+    <span class="display -ml-[0.03em] text-[clamp(3.25rem,min(13.4vw,var(--page)*0.149),13.125rem)] leading-[0.88] text-main uppercase" lang="en">{NAME}</span>
+  </h1>
+  <div class="mt-[clamp(1.75rem,4vw,3.5rem)] grid gap-x-12 gap-y-4 border-t border-ink pt-4.5 md:grid-cols-[2fr_1fr]">
+    {(event.summary || event.audience) && (
+      <div class="max-w-[36em]">
+        {event.summary && <p><T text={event.summary} lang={lang} /></p>}
+        {event.audience && <p class="mt-1 text-mute"><T text={event.audience} lang={lang} /></p>}
+      </div>
+    )}
+    <div>
+      <p class="text-xl font-bold">{status}</p>
+      {event.date
+        ? <p><time datetime={event.date}>{formatDate(event.date, lang)}</time>{time && <span class="whitespace-nowrap"> {time}</span>}</p>
+        : detail && <p>{detail}</p>}
+      {event.venue && <p><T text={event.venue.name} lang={lang} /></p>}
+      {register && <a class="mt-4 inline-block bg-main px-6 py-3 font-bold text-bg hover:bg-ink hover:text-bg" href={register}>{t.register}</a>}
+    </div>
+  </div>
+</section>

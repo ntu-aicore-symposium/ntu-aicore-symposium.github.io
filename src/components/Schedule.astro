@@ -1,0 +1,69 @@
+---
+import { ui, type Lang } from '../lib/i18n';
+import type { Session, Speaker } from '../lib/editions';
+import T from './T.astro';
+interface Props { sessions: Session[]; lang: Lang }
+const { sessions, lang } = Astro.props;
+const t = ui[lang];
+const labs = (people: Speaker[]) => [...new Set(people.map((p) => p.lab).filter((l) => l !== undefined))];
+// The last column fits the longest lab name on one line; on narrower screens it moves below the talk.
+const wide = 'min-[76rem]:grid-cols-[minmax(0,1fr)_var(--col-lab)]';
+---
+<ol class="border border-ink bg-bg">
+  {sessions.map((s) => {
+    const talks = s.presentations;
+    const quiet = ['break', 'registration'].includes(s.type);
+    return (
+      <li id={s.id} class="border-line px-4.5 py-3.5 [&+li]:border-t">
+        <div class="grid gap-x-6 gap-y-0.5 md:grid-cols-[var(--col-time)_minmax(0,1fr)] min-[76rem]:grid-cols-[var(--col-time)_minmax(0,1fr)_var(--col-lab)]">
+          <span class="font-mono text-[0.9375rem] leading-[1.75] font-medium text-main">{s.start}{s.end && `–${s.end}`}</span>
+          <h3 class:list={['leading-snug', quiet ? 'text-mute' : 'font-[650]', { 'text-xl': talks.length > 0 }]}><T text={s.title ?? t.session[s.type]} lang={lang} /></h3>
+          {s.location && <span class="label md:col-start-2 min-[76rem]:col-start-3"><T text={s.location} lang={lang} /></span>}
+        </div>
+        {s.description && <p class="mt-1 max-w-[42em] text-mute md:ml-[calc(var(--col-time)+1.5rem)]"><T text={s.description} lang={lang} /></p>}
+        {talks.length > 0 && (
+          <ul class="mt-2">
+            {talks.map((p) => (
+              <li id={p.id} class="border-line py-3 md:ml-[calc(var(--col-time)+1.5rem)] [&+li]:border-t">
+                <div class:list={['grid gap-x-6 gap-y-1', wide]}>
+                  <div>
+                    <h4 class="leading-snug font-[650]">
+                      {p.paper ? <a class="link" href={p.paper}><T text={p.title} lang={lang} /></a> : <T text={p.title} lang={lang} />}
+                    </h4>
+                    {p.speakers.map((sp) => (
+                      <p>{sp.website ? <a class="link" href={sp.website}><T text={sp.name} lang={lang} /></a> : <T text={sp.name} lang={lang} />}{sp.position && <span class="text-mute">{lang === 'zh' ? '，' : ', '}<T text={sp.position} lang={lang} /></span>}</p>
+                    ))}
+                    {p.description && <p class="mt-1 text-mute"><T text={p.description} lang={lang} /></p>}
+                    {(p.slides || p.video) && (
+                      <p class="flex gap-4">
+                        {p.slides && <a class="link" href={p.slides}>{t.slides}</a>}
+                        {p.video && <a class="link" href={p.video}>{t.video}</a>}
+                      </p>
+                    )}
+                  </div>
+                  <div class="label">
+                    {labs(p.speakers).map((l) => <p><T text={l} lang={lang} /></p>)}
+                    {p.conference && <p class="text-main">{p.conference}</p>}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+        {([[t.moderator, s.moderators], [t.panelists, s.panelists]] as const).map(([label, people]) => people.length > 0 && (
+          <div class="mt-3 md:ml-[calc(var(--col-time)+1.5rem)]">
+            <p class="label">{label}</p>
+            <ul>
+              {people.map((sp) => (
+                <li class:list={['grid gap-x-6 border-line py-2 [&+li]:border-t', wide]}>
+                  <span>{sp.website ? <a class="link" href={sp.website}><T text={sp.name} lang={lang} /></a> : <T text={sp.name} lang={lang} />}{sp.position && <span class="text-mute">{lang === 'zh' ? '，' : ', '}<T text={sp.position} lang={lang} /></span>}</span>
+                  {sp.lab && <span class="label"><T text={sp.lab} lang={lang} /></span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </li>
+    );
+  })}
+</ol>

@@ -1,0 +1,8 @@
+speakers: {}
+# 範例：刪掉上面的 {}，再照下面的格式填寫。代號自訂，供 schedule.yaml 使用，不會顯示。
+# speakers:
+#   s01:
+#     name: 王小明              # 或 { zh: 王小明, en: Xiao-Ming Wang }，英文名請由本人提供
+#     position: { zh: 電信所 博士生, en: "PhD student, GICE" }
+#     lab: Robot Learning Lab
+#     website: https://...

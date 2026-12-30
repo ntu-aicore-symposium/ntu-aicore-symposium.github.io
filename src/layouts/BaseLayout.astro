@@ -1,0 +1,67 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/noto-sans-tc';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { FULL_NAME, href, HTML_LANG, ui, type Lang } from '../lib/i18n';
+import type { NavItem } from '../lib/editions';
+
+interface Props {
+  lang: Lang;
+  /** Path without language prefix or slashes; "" is the homepage. */
+  path: string;
+  title?: string;
+  description: string;
+  nav: NavItem[];
+  register?: string | undefined;
+  revealName?: boolean;
+  jsonLd?: Record<string, unknown> | undefined;
+  noindex?: boolean;
+}
+const { lang, path, title, description, nav, register, revealName = false, jsonLd, noindex = false } = Astro.props;
+const t = ui[lang];
+const url = (l: Lang) => new URL(href(l, path), Astro.site).href;
+const pageTitle = title ? `${title} | ${FULL_NAME}` : FULL_NAME;
+---
+<!doctype html>
+<html lang={HTML_LANG[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={url(lang)} />
+        <link rel="alternate" hreflang="zh-TW" href={url('zh')} />
+        <link rel="alternate" hreflang="en" href={url('en')} />
+        <link rel="alternate" hreflang="x-default" href={url('zh')} />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+        <meta property="og:url" content={url(lang)} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={FULL_NAME} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_TW' : 'en_US'} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={FULL_NAME} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
+  </head>
+  <body class="flex min-h-svh flex-col">
+    <a class="absolute -top-20 left-4 z-30 bg-main px-4 py-2 text-bg focus:top-2 focus:text-bg" href="#main">{t.skip}</a>
+    <Header lang={lang} path={path} items={nav} alternate={href(lang === 'zh' ? 'en' : 'zh', path)} register={register} revealName={revealName} />
+    <main id="main" tabindex="-1" class="flex-1 outline-none"><slot /></main>
+    <Footer lang={lang} />
+  </body>
+</html>

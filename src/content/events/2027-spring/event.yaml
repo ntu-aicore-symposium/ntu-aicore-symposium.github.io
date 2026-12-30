@@ -1,0 +1,34 @@
+# 2027 春季。資訊確認後再填；沒填的欄位不會出現在網站上。
+order: 202703
+edition:
+  zh: 2027 春季
+  en: Spring 2027
+menuLabel: { zh: 2027 春季, en: 2027 Spring }   # 上方選單顯示的名稱
+status: upcoming
+
+summary:
+  zh: 串連臺大各 AI 實驗室，分享發表於 NeurIPS、ICML、ICLR 的研究成果與投稿經驗。
+  en: Connecting AI labs across NTU to share research published at NeurIPS, ICML and ICLR, and the experience behind it.
+
+intro:
+  - zh: 由臺灣大學人工智慧頂尖研究中心（NTU AI-CoRE）主辦，邀請在頂尖機器學習會議發表論文的師生分享近期研究，交流投稿與參與會議的經驗，並促進實驗室之間的合作。
+    en: Hosted by NTU AI-CoRE, the symposium invites students and faculty who have published at top machine learning conferences to present recent work, exchange experience with submitting and attending, and start collaborations between labs.
+
+audience:
+  zh: 僅開放臺大 AI 相關實驗室成員參加
+  en: Open to members of AI labs at NTU only
+
+# date: 2027-01-01
+# start: "13:00"
+# end: "18:00"
+# venue:
+#   name: { zh: 場地名稱, en: Venue name }
+#   room: "103"
+#   directions: { zh: 交通方式, en: Directions }
+#   mapUrl: https://...
+# registration:
+#   url: https://...
+#   deadline: 2027-01-01
+# contact:
+#   name: 聯絡人
+#   email: name@example.com

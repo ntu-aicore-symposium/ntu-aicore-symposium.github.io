@@ -1,0 +1,9 @@
+---
+// Prints localized text, marking its language when it differs from the page.
+import { langAttr, pick, type Lang, type Text } from '../lib/i18n';
+interface Props { text: Text; lang: Lang }
+const { text, lang } = Astro.props;
+const value = pick(text, lang);
+const attr = langAttr(value, lang);
+---
+{attr ? <span lang={attr}>{value}</span> : value}

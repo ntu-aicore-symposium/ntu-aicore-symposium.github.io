@@ -1,0 +1,72 @@
+---
+// Every part of an edition that has content. Empty parts are left out entirely.
+import { Image } from 'astro:assets';
+import { formatDate, pick, ui, type Lang } from '../lib/i18n';
+import type { Edition } from '../lib/editions';
+import Schedule from './Schedule.astro';
+import Section from './Section.astro';
+import T from './T.astro';
+interface Props { edition: Edition; lang: Lang }
+const { edition, lang } = Astro.props;
+const t = ui[lang];
+const { event, sessions, people } = edition;
+const { venue, registration, contact } = event;
+const open = event.status === 'registration-open';
+const groups = ([[t.hosts, people.hosts], [t.supporters, people.supporters]] as const).filter(([, g]) => g.length);
+---
+<Section id="about" title={t.aboutTitle} split>
+  <div class="max-w-[38em] space-y-4">
+    {event.intro.map((p) => <p><T text={p} lang={lang} /></p>)}
+    {event.originalUrl && <p><a class="link" href={event.originalUrl}>{t.original}</a></p>}
+  </div>
+</Section>
+
+{(event.date || venue) && (
+  <Section id="info" title={t.info} split>
+    <dl class="[&>div]:grid [&>div]:gap-x-6 [&>div]:border-t [&>div]:border-line [&>div]:py-3 [&>div:first-child]:border-t-0 [&>div:first-child]:pt-0 sm:[&>div]:grid-cols-[8em_1fr] [&_dt]:text-mute">
+      {event.date && <div><dt>{t.date}</dt><dd class="font-[650]">{formatDate(event.date, lang)}</dd></div>}
+      {event.start && <div><dt>{t.time}</dt><dd class="font-[650]">{event.start}{event.end && `–${event.end}`}</dd></div>}
+      {venue && <div><dt>{t.venue}</dt><dd class="font-[650]"><T text={venue.name} lang={lang} />{venue.mapUrl && <a class="link ml-4 font-normal" href={venue.mapUrl}>{t.map}</a>}</dd></div>}
+      {venue?.room && <div><dt>{t.room}</dt><dd class="font-[650]"><T text={venue.room} lang={lang} /></dd></div>}
+      {venue?.directions && <div><dt>{t.directions}</dt><dd><T text={venue.directions} lang={lang} /></dd></div>}
+      {event.audience && <div><dt>{t.audience}</dt><dd><T text={event.audience} lang={lang} /></dd></div>}
+      {open && registration?.deadline && <div><dt>{t.deadline}</dt><dd class="font-[650]">{formatDate(registration.deadline, lang)}</dd></div>}
+      {event.notes.length > 0 && <div><dt>{t.notes}</dt><dd class="max-w-[38em] space-y-2">{event.notes.map((n) => <p><T text={n} lang={lang} /></p>)}</dd></div>}
+      {contact && <div><dt>{t.contact}</dt><dd>{contact.name && <><T text={contact.name} lang={lang} />{lang === 'zh' ? '，' : ', '}</>}<a class="link break-words" href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>}
+    </dl>
+  </Section>
+)}
+
+{sessions.length > 0 && <Section id="program" title={t.program} soft><Schedule sessions={sessions} lang={lang} /></Section>}
+
+{people.organizers.length > 0 && (
+  <Section id="organizers" title={t.organizers}>
+    <ul class="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+      {people.organizers.map((o) => (
+        <li>
+          {o.photo && <Image class="mb-3 aspect-square w-full object-cover" src={o.photo} alt="" widths={[240, 400, 640]} sizes="(min-width: 64rem) 16rem, (min-width: 40rem) 30vw, 45vw" />}
+          <p class="text-xl leading-snug font-bold">{o.website ? <a class="link" href={o.website}><T text={o.name} lang={lang} /></a> : <T text={o.name} lang={lang} />}</p>
+          {o.role && <p><T text={o.role} lang={lang} /></p>}
+          {o.position && <p class="leading-snug text-mute"><T text={o.position} lang={lang} /></p>}
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}
+
+{groups.map(([title, group]) => (
+  <Section title={title} split>
+    <ul class="flex flex-wrap items-center gap-10">
+      {group.map((h) => {
+        const name = pick(h.name, lang);
+        return (
+          <li>
+            {h.url
+              ? <a class={h.logo ? 'inline-block' : 'link'} href={h.url}>{h.logo ? <Image class="h-auto w-72 max-w-full" src={h.logo} alt={name} width={576} /> : name}</a>
+              : h.logo ? <Image class="h-auto w-72 max-w-full" src={h.logo} alt={name} width={576} /> : name}
+          </li>
+        );
+      })}
+    </ul>
+  </Section>
+))}

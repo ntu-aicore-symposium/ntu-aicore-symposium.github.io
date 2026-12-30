@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ntu-aicore-symposium.github.io/sitemap-index.xml

@@ -1,0 +1,36 @@
+# 新屆別範本。資料夾名稱以「_」開頭，不會出現在網站上。
+# 複製整個資料夾、改名（例如 2028-spring，資料夾名稱就是網址），再填內容。
+# 前面有 # 的欄位可以先不填；確認後刪掉 # 即可。
+
+order: 202803          # 年份加月份，用來排序，越大越新
+edition:
+  zh: 2028 春季
+  en: Spring 2028
+# menuLabel: { zh: 2028 春季, en: 2028 Spring }   # 上方選單顯示的名稱，不填就用 edition
+status: upcoming       # upcoming / registration-open / registration-closed / completed
+
+summary:
+  zh: 一句話介紹這屆活動。
+  en: One sentence about this edition.
+
+intro:                 # 每一項是一段
+  - zh: 活動介紹。
+    en: Introduction.
+
+# audience: { zh: 參加對象, en: Who can attend }
+# date: 2028-03-01
+# start: "13:00"
+# end: "18:00"
+# venue:
+#   name: { zh: 場地名稱, en: Venue name }
+#   room: "103"
+#   directions: { zh: 交通方式, en: Directions }
+#   mapUrl: https://...
+# registration:
+#   url: https://...
+#   deadline: 2028-02-20
+# notes:
+#   - { zh: 注意事項, en: Note }
+# contact:
+#   name: 聯絡人
+#   email: name@example.com

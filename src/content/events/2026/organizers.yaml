@@ -1,0 +1,41 @@
+organizers:
+  - name: 尤展鴻
+    position:
+      zh: 電信所博士生
+      en: "PhD student, Graduate Institute of Communication Engineering"
+    photo: ./images/organizer-1.jpg
+  - name: 呂俐君
+    position:
+      zh: 電信所博士生
+      en: "PhD student, Graduate Institute of Communication Engineering"
+    photo: ./images/organizer-2.jpg
+  - name: 陳靖雯
+    position:
+      zh: 電信所研究助理
+      en: "Research assistant, Graduate Institute of Communication Engineering"
+    photo: ./images/organizer-3.jpg
+  - name: 林源煜
+    position:
+      zh: 資工系研究助理
+      en: "Research assistant, Department of Computer Science and Information Engineering"
+    photo: ./images/organizer-4.jpg
+  - name: 蔡昀燁
+    position:
+      zh: 資工所 碩士生
+      en: "Master's student, Department of Computer Science and Information Engineering"
+    photo: ./images/organizer-5.jpg
+  - name: 孫紹華
+    position:
+      zh: 臺灣大學電機系/電信所助理教授
+      en: "Assistant Professor, Department of Electrical Engineering and Graduate Institute of Communication Engineering"
+    photo: ./images/organizer-6.jpg
+  - name: 林軒田
+    position:
+      zh: 臺灣大學資訊系教授
+      en: "Professor, Department of Computer Science and Information Engineering"
+    photo: ./images/organizer-7.jpg
+
+hosts:
+  - name: { zh: 臺灣大學人工智慧頂尖研究中心（NTU AI-CoRE）, en: NTU AI-CoRE (AI Center of Research Excellence) }
+    url: https://aicore.ntu.edu.tw/
+    logo: ../../../assets/ntu-ai-core.png
