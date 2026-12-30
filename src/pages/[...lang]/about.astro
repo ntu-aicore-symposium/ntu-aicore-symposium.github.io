@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/ntu-ai-core.png';
+import T from '../../components/T.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCurrent, getSite } from '../../lib/editions';
+import { href, langPaths, pick, ui, type Lang } from '../../lib/i18n';
+
+export const getStaticPaths = langPaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const site = await getSite();
+const current = await getCurrent();
+const nav = [{ label: t.about, href: href(lang, 'about'), current: true }];
+---
+<BaseLayout lang={lang} path="about" title={t.aboutTitle} description={pick(site.description, lang)} nav={nav}>
+  <div class="gutter py-[clamp(2.25rem,6vw,5.5rem)]">
+    <h1 class="display text-[clamp(3rem,9vw,8rem)] leading-[0.95] text-main">{t.aboutTitle}</h1>
+    <div class="mt-[clamp(1.75rem,4vw,3.5rem)] grid gap-x-12 gap-y-8 border-t border-ink pt-6 md:grid-cols-[2fr_1fr]">
+      <div class="max-w-[38em] space-y-4 text-lg">
+        {site.about.map((p) => <p><T text={p} lang={lang} /></p>)}
+        <p class="flex flex-wrap gap-x-8 gap-y-2">
+          <a class="link" href={href(lang)}><T text={current.event.edition} lang={lang} /></a>
+          <a class="link" href={href(lang, 'archive')}>{t.past}</a>
+        </p>
+      </div>
+      <div>
+        <h2 class="mb-3 text-mute">{t.hosts}</h2>
+        <a class="inline-block" href="https://aicore.ntu.edu.tw/"><Image class="h-auto w-72 max-w-full" src={logo} alt={lang === 'zh' ? '臺灣大學人工智慧頂尖研究中心（NTU AI-CoRE）' : 'NTU AI-CoRE, AI Center of Research Excellence'} width={576} /></a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

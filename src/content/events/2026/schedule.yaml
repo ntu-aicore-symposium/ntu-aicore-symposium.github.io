@@ -1,0 +1,82 @@
+sessions:
+  - start: "12:30"
+    end: "12:50"
+    type: registration
+
+  - start: "12:50"
+    end: "13:00"
+    type: opening
+
+  - start: "13:00"
+    end: "14:00"
+    type: papers
+    title: { zh: 論文分享 Session 1, en: "Paper Talks, Session 1" }
+    presentations:
+      - title: "CooT 🐦: Learning to Coordinate In-Context with Coordination Transformers"
+        speakers: [s01] # 王懷志
+        paper: https://arxiv.org/abs/2506.23549
+      - title: "Language-Critique Imitation Learning from Suboptimal Demonstrations"
+        speakers: [s02] # 楊智翰
+      - title: "Robust Concept Unlearning in Diffusion Models via Directional Stability Regularization"
+        speakers: [s03] # 賴柏翰
+      - title: "Adversarially Robust Federated Learning with Heterogeneous Computational Resources"
+        speakers: [s04] # 林東君
+
+  - start: "14:00"
+    end: "14:20"
+    type: break
+
+  - start: "14:20"
+    end: "15:20"
+    type: papers
+    title: { zh: 論文分享 Session 2, en: "Paper Talks, Session 2" }
+    presentations:
+      - title: "Privacy Amplification in Differentially Private Zeroth-Order Optimization with Hidden States"
+        speakers: [s05] # 簡翌
+        paper: https://arxiv.org/abs/2506.00158
+      - title: "MIRA: Multimodal Interleaved Reasoning with Adaptive Visual Tokens"
+        speakers: [s06] # 王奎鈞
+      - title: "TASTE: Text-Aligned Speech Tokenization and Embedding for Spoken Language Modeling"
+        speakers: [s07] # 曾亮軒
+        paper: https://arxiv.org/abs/2504.07053
+      - title: "STITCH: Simultaneous Thinking and Talking with Chunked Reasoning for Spoken Language Models"
+        speakers: [s08] # 姜成翰
+        paper: https://arxiv.org/abs/2507.15375
+
+  - start: "15:20"
+    end: "15:40"
+    type: break
+
+  - start: "15:40"
+    end: "16:40"
+    type: panel
+    title:
+      zh: "Panel Session: 投稿及參加Conference的心得分享"
+      en: "Panel Session: Submitting to and attending conferences"
+    panelists: [s05, s13, s07, s14] # 簡翌、廖家緯、曾亮軒、尤展鴻
+
+  - start: "16:40"
+    end: "17:00"
+    type: break
+
+  - start: "17:00"
+    end: "18:00"
+    type: papers
+    title: { zh: 論文分享 Session 3, en: "Paper Talks, Session 3" }
+    presentations:
+      - title: "Let LLMs Speak Embedding Languages: Generative Text Embeddings via Iterative Contrastive Refinement"
+        speakers: [s09] # 蔡育哲
+        paper: https://arxiv.org/abs/2509.24291
+      - title: "Expected Harm: Rethinking Safety Evaluation of (Mis)Aligned LLMs"
+        speakers: [s10] # 譚智睿
+      - title: "Eyes-on-Me: Scalable RAG Poisoning through Transferable Attention-Steering Attractors"
+        speakers: [s11] # 陳妍姍
+        paper: https://arxiv.org/abs/2510.00586
+      - title: "Nipping the butterfly effect in the bud: Self-Output Fine Tuning for Autoregressive Weather Prediction"
+        speakers: [s12] # 蔡昀燁
+
+  - start: "18:00"
+    end: "21:00"
+    type: party
+    title: After party 🍕🍹
+    location: { zh: 德田 R601, en: "Der-Tian Hall, R601" }

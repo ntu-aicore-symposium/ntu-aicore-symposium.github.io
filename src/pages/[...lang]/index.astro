@@ -1,0 +1,16 @@
+---
+import EventSections from '../../components/EventSections.astro';
+import Hero from '../../components/Hero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCurrent, getSite, registrationUrl, sectionLinks } from '../../lib/editions';
+import { langPaths, pick, type Lang } from '../../lib/i18n';
+
+export const getStaticPaths = langPaths;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const current = await getCurrent();
+---
+<BaseLayout lang={lang} path="" description={pick((await getSite()).description, lang)} nav={sectionLinks(current, lang)} register={registrationUrl(current)} revealName>
+  <Hero edition={current} lang={lang} />
+  <EventSections edition={current} lang={lang} />
+</BaseLayout>

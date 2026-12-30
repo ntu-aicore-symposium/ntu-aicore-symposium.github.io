@@ -1,0 +1,21 @@
+sessions: []
+# 範例：刪掉上面的 []，再照下面的格式填寫。
+# type 可用：registration（報到）、opening、papers（論文分享）、break、panel（論壇）、closing、party、custom
+# sessions:
+#   - start: "13:00"
+#     end: "14:00"
+#     type: papers
+#     title: { zh: 論文分享 Session 1, en: "Paper Talks, Session 1" }
+#     presentations:
+#       - title: "Paper Title: With a Subtitle"     # 標題有冒號時一定要加引號
+#         speakers: [s01]
+#         conference: NeurIPS 2027
+#         paper: https://arxiv.org/abs/...
+#         slides: https://...
+#         video: https://...
+#   - start: "14:00"
+#     end: "15:00"
+#     type: panel
+#     title: { zh: 論壇主題, en: Panel topic }
+#     moderators: [s01]
+#     panelists: [s01]

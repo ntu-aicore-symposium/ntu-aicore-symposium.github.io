@@ -1,0 +1,36 @@
+---
+import EventSections from '../../components/EventSections.astro';
+import Hero from '../../components/Hero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEditions, getSite, registrationUrl, sectionLinks, type Edition } from '../../lib/editions';
+import { FULL_NAME, langPaths, pick, type Lang } from '../../lib/i18n';
+
+export async function getStaticPaths() {
+  const editions = await getEditions();
+  return langPaths().flatMap(({ params, props }) =>
+    editions.map((edition) => ({ params: { ...params, edition: edition.id }, props: { ...props, edition } })));
+}
+interface Props { lang: Lang; edition: Edition }
+const { lang, edition } = Astro.props;
+const { event } = edition;
+const name = pick(event.edition, lang);
+const description = pick(event.summary ?? (await getSite()).description, lang);
+
+// Structured data only once the date and venue are confirmed.
+const at = (time?: string) => (time ? `${event.date}T${time}:00+08:00` : undefined);
+const jsonLd = event.date && event.venue ? {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: `${FULL_NAME} ${name}`,
+  description,
+  startDate: at(event.start) ?? event.date,
+  endDate: at(event.end),
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: pick(event.venue.name, lang), address: { '@type': 'PostalAddress', addressLocality: 'Taipei', addressCountry: 'TW' } },
+  organizer: { '@type': 'Organization', name: 'NTU AI-CoRE' },
+} : undefined;
+---
+<BaseLayout lang={lang} path={edition.id} title={name} description={description} nav={sectionLinks(edition, lang)} register={registrationUrl(edition)} jsonLd={jsonLd} revealName>
+  <Hero edition={edition} lang={lang} />
+  <EventSections edition={edition} lang={lang} />
+</BaseLayout>

@@ -1,0 +1,8 @@
+---
+interface Props { id?: string; title: string; split?: boolean; soft?: boolean }
+const { id, title, split = false, soft = false } = Astro.props;
+---
+<section id={id} class:list={['gutter band border-t border-line', { 'bg-soft': soft, 'md:grid md:grid-cols-[1fr_2fr] md:gap-12': split }]}>
+  <h2 class="h2 mb-6">{title}</h2>
+  <div class="min-w-0"><slot /></div>
+</section>

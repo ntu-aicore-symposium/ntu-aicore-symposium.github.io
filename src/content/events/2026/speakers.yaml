@@ -1,0 +1,85 @@
+# 代號（s01、s02…）供 schedule.yaml 引用，不會顯示在網站上。
+speakers:
+  s01:
+    name: 王懷志
+    position:
+      zh: 電信所 博士生
+      en: PhD student, Graduate Institute of Communication Engineering
+    lab: Robot Learning Lab
+  s02:
+    name: 楊智翰
+    position:
+      zh: 電信所 碩士生
+      en: Master's student, Graduate Institute of Communication Engineering
+    lab: Robot Learning Lab
+  s03:
+    name: 賴柏翰
+    position:
+      zh: 資工所 博士生
+      en: PhD student, Department of Computer Science and Information Engineering
+    lab: Artificial Intelligence Security Lab
+  s04:
+    name: 林東君
+    position:
+      zh: 資工所 碩士生
+      en: Master's student, Department of Computer Science and Information Engineering
+    lab: Artificial Intelligence Security Lab
+  s05:
+    name: 簡翌
+    position:
+      zh: 電機系/電信所 助理教授
+      en: Assistant Professor, Department of Electrical Engineering and Graduate Institute of Communication Engineering
+  s06:
+    name: 王奎鈞
+    position:
+      zh: 電信所 碩士生
+      en: Master's student, Graduate Institute of Communication Engineering
+    lab: Vision and Learning Laboratory
+  s07:
+    name: 曾亮軒
+    position:
+      zh: 電信所 博士生
+      en: PhD student, Graduate Institute of Communication Engineering
+    lab: Speech Processing and ML Lab
+  s08:
+    name: 姜成翰
+    position:
+      zh: 電機所 博士生
+      en: PhD student, Graduate Institute of Electrical Engineering
+    lab: Speech Processing and ML Lab
+  s09:
+    name: 蔡育哲
+    position:
+      zh: 資工所 博士生
+      en: PhD student, Department of Computer Science and Information Engineering
+    lab: Machine Intelligence and Agentic System Lab
+  s10:
+    name: 譚智睿
+    position:
+      zh: 資工所 博士生
+      en: PhD student, Department of Computer Science and Information Engineering
+    lab: Machine Intelligence & Understanding Laboratory
+  s11:
+    name: 陳妍姍
+    position:
+      zh: 資工所 碩士生
+      en: Master's student, Department of Computer Science and Information Engineering
+    lab: Machine Intelligence & Understanding Laboratory
+  s12:
+    name: 蔡昀燁
+    position:
+      zh: 資工所 碩士生
+      en: Master's student, Department of Computer Science and Information Engineering
+    lab: Computational Learning Lab
+  s13:
+    name: 廖家緯
+    position:
+      zh: 資工所 博士生
+      en: PhD student, Department of Computer Science and Information Engineering
+    lab: Communication and Multimedia Laboratory
+  s14:
+    name: 尤展鴻
+    position:
+      zh: 電信所 博士生
+      en: PhD student, Graduate Institute of Communication Engineering
+    lab: Robot Learning Lab

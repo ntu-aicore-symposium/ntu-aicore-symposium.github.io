@@ -1,0 +1,14 @@
+# 首頁要顯示的屆別，填 events/ 底下的資料夾名稱
+currentEdition: 2027-spring
+
+# 搜尋引擎與分享預覽使用的簡介
+description:
+  zh: 由臺大人工智慧頂尖研究中心（NTU AI-CoRE）主辦的交流活動，串連臺大各 AI 實驗室，分享發表於頂尖機器學習會議的研究成果與投稿經驗。
+  en: Hosted by NTU AI-CoRE, the symposium brings together AI labs at National Taiwan University to share research published at top machine learning conferences.
+
+# 「關於」頁面的內文，每一項是一段
+about:
+  - zh: NTU AI-CoRE ML Top Conference Symposium 由臺灣大學人工智慧頂尖研究中心（NTU AI-CoRE）主辦，邀請在 NeurIPS、ICML、ICLR 等頂尖機器學習會議發表論文的臺大師生，與校內其他實驗室分享近期研究。
+    en: The NTU AI-CoRE ML Top Conference Symposium is hosted by NTU AI-CoRE at National Taiwan University. Students and faculty who have published at top machine learning conferences such as NeurIPS, ICML and ICLR share their recent work with other labs on campus.
+  - zh: 除了論文分享，活動也安排論壇與交流時間，讓與會者談談投稿、審查與參加會議的實際經驗，並認識不同實驗室的研究夥伴。
+    en: Alongside the paper talks, a panel and time to meet give participants a chance to discuss submitting papers, going through review and attending conferences, and to get to know people from other labs.

@@ -1,0 +1,132 @@
+---
+import { href, HTML_LANG, NAME, ui, type Lang } from '../lib/i18n';
+import { editionLinks, type NavItem } from '../lib/editions';
+interface Props { lang: Lang; path: string; items: NavItem[]; alternate: string; register?: string | undefined; revealName: boolean }
+const { lang, path, items, alternate, register, revealName } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'zh' ? 'en' : 'zh';
+const editions = await editionLinks(lang, path);
+// Phones get one folded menu. Pages with many sections, or a register button, keep it on tablets too.
+const long = items.length > 2 || Boolean(register);
+const summary = 'cursor-pointer list-none [&::-webkit-details-marker]:hidden';
+---
+<header class:list={['banner gutter sticky top-0 z-20 flex h-14 items-center gap-3 sm:gap-6', { reveal: revealName }]}>
+  <a class="banner-name text-[0.8125rem] leading-tight font-extrabold whitespace-nowrap xl:text-base" href={href(lang)} lang="en">
+    <span class="block xl:inline">NTU AI-CoRE</span> <span class="block text-main xl:inline">{NAME}</span>
+  </a>
+  <nav aria-label={t.mainNav} class="ml-auto flex items-center gap-4 sm:gap-6">
+    <div class:list={['nav-items relative hidden gap-6', long ? 'lg:flex' : 'sm:flex']}>
+      {items.map((i) => (
+        <a class="nav-link" href={i.href} data-label={i.label} aria-current={i.current ? 'page' : undefined}>{i.label}</a>
+      ))}
+      <details class="relative">
+        <summary class:list={[summary, 'flex items-center gap-1.5 text-mute hover:text-main']}>
+          <span class="nav-link" data-label={t.past} aria-current={path === 'archive' ? 'true' : undefined}>{t.past}</span>
+          <svg class="chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+        </summary>
+        <ul class="absolute top-full right-0 mt-2 border border-ink bg-bg">
+          {editions.map((i) => (
+            <li class="border-line [&+li]:border-t">
+              <a class="block px-4 py-2.5 whitespace-nowrap hover:bg-soft aria-[current]:font-bold aria-[current]:text-main" href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+      <span class="nav-mark"></span>
+    </div>
+    <a class="whitespace-nowrap py-1 text-mute" href={alternate} hreflang={HTML_LANG[other]} lang={HTML_LANG[other]} aria-label={t.switchLabel} data-switch>{t.switchTo}</a>
+    {register && <a class="hidden bg-main px-4 py-1.5 font-bold whitespace-nowrap text-bg hover:bg-ink hover:text-bg sm:inline-block" href={register}>{t.register}</a>}
+    <details class={long ? 'lg:hidden' : 'sm:hidden'}>
+      <summary class:list={[summary, 'py-2 font-bold']}>{t.menu}</summary>
+      <ul class="gutter absolute inset-x-0 top-full max-h-[calc(100svh-3.5rem)] overflow-y-auto border-b border-line bg-bg pb-3">
+        {items.map((i) => (
+          <li class="border-t border-line"><a class="block py-3" href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>
+        ))}
+        <li class="border-t border-line pt-3">
+          <span class="text-mute">{t.past}</span>
+          <ul class="pl-4">
+            {editions.map((i) => (
+              <li><a class="block py-2.5 aria-[current]:font-bold aria-[current]:text-main" href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>
+            ))}
+          </ul>
+        </li>
+        {register && <li class="border-t border-line sm:hidden"><a class="block py-3 font-bold text-main" href={register}>{t.register}</a></li>}
+      </ul>
+    </details>
+  </nav>
+</header>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.banner')!;
+  const title = document.querySelector('h1');
+  const nav = bar.querySelector<HTMLElement>('.nav-items')!;
+  const mark = nav.querySelector<HTMLElement>('.nav-mark')!;
+  const links = [...nav.querySelectorAll<HTMLElement>('.nav-link')];
+  const sections = links.flatMap((link) => {
+    const hash = link.getAttribute('href');
+    const target = hash?.startsWith('#') && document.querySelector(hash);
+    return target ? [{ link, target }] : [];
+  });
+  let current = links.find((l) => l.hasAttribute('aria-current'));
+
+  const place = () => {
+    if (current) {
+      const x = current.getBoundingClientRect().left - nav.getBoundingClientRect().left;
+      mark.style.transform = `translateX(${x}px) scaleX(${current.offsetWidth})`;
+    }
+    mark.style.opacity = current ? '1' : '0';
+  };
+
+  const update = () => {
+    bar.classList.toggle('lifted', scrollY > 8);
+    if (title) bar.classList.toggle('scrolled', title.getBoundingClientRect().bottom < bar.offsetHeight);
+    if (!sections.length) return;
+    const atEnd = scrollY > 8 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const next = atEnd
+      ? sections.at(-1)
+      : sections.filter((s) => s.target.getBoundingClientRect().top < bar.offsetHeight + 80).at(-1);
+    if (next?.link === current) return;
+    current?.removeAttribute('aria-current');
+    current = next?.link;
+    current?.setAttribute('aria-current', 'true');
+    place();
+  };
+
+  // Between pages, slide the underline from where it was on the previous one.
+  try {
+    const from = sessionStorage.getItem('nav-mark');
+    sessionStorage.removeItem('nav-mark');
+    if (from && current) {
+      mark.style.transition = 'none';
+      mark.style.transform = from;
+      mark.style.opacity = '1';
+      mark.getBoundingClientRect();
+      mark.style.transition = '';
+    }
+    addEventListener('pagehide', () => {
+      if (current) sessionStorage.setItem('nav-mark', mark.style.transform);
+    });
+  } catch { /* storage unavailable: the underline simply appears in place */ }
+
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', () => { update(); place(); });
+  document.fonts.ready.then(place);
+  update();
+  place();
+
+  // Menus: close after choosing a link, on Escape, or on a click elsewhere.
+  const menus = [...bar.querySelectorAll('details')];
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element;
+    for (const menu of menus) if (!menu.contains(target) || target.closest('a')) menu.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    const menu = e.key === 'Escape' && menus.find((m) => m.open);
+    if (menu) { menu.open = false; menu.querySelector('summary')!.focus(); }
+  });
+
+  // Keep the reader's place when switching language.
+  bar.querySelector<HTMLAnchorElement>('[data-switch]')!.addEventListener('click', (e) => {
+    (e.currentTarget as HTMLAnchorElement).hash = sections.find((s) => s.link === current)?.target.id ?? '';
+  });
+</script>

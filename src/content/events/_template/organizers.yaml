@@ -1,0 +1,18 @@
+organizers: []
+# 範例：
+# organizers:
+#   - name: 王小明
+#     role: { zh: 總召, en: Chair }
+#     position: { zh: 電信所 博士生, en: "PhD student, GICE" }
+#     website: https://...
+#     photo: ./images/organizer-1.jpg
+
+hosts:
+  - name: { zh: 臺灣大學人工智慧頂尖研究中心（NTU AI-CoRE）, en: NTU AI-CoRE (AI Center of Research Excellence) }
+    url: https://aicore.ntu.edu.tw/
+    logo: ../../../assets/ntu-ai-core.png
+
+# supporters:
+#   - name: { zh: 協辦單位, en: Supporter }
+#     url: https://...
+#     logo: ./images/logo.png

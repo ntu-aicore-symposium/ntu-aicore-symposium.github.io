@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --color-bg: #fff;
+  --color-ink: #131b2e;
+  --color-mute: #556077;
+  --color-main: #1b2f6b;
+  --color-line: #cbd1de;
+  --color-soft: #f0f2f8;
+  --font-sans: 'Archivo Variable', 'Noto Sans TC Variable', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Noto Sans TC Variable', 'PingFang TC', monospace;
+}
+
+/* Layout widths. The program title column takes whatever the time and lab columns leave. */
+:root {
+  --page: 68.75rem; /* widest the content may get */
+  --col-time: 8.5rem;
+  --col-lab: 16.25rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 3.5rem; color-scheme: light; }
+  body { @apply bg-bg font-sans text-[1.0625rem] leading-[1.65] text-ink; overflow-x: clip; }
+  p, li, dd { text-wrap: pretty; }
+  h1, h2, h3, h4, li, dd { overflow-wrap: anywhere; }
+  a { text-underline-offset: 4px; transition: color 0.15s; }
+  a:hover { @apply text-main; }
+  :focus-visible { outline: 3px solid var(--color-main); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+}
+
+@layer components {
+  .gutter { padding-inline: max(1rem, 5vw, (100% - var(--page)) / 2); }
+  .band { padding-block: clamp(2.25rem, 5vw, 4.5rem); }
+  .display { font-weight: 850; font-stretch: 75%; letter-spacing: -0.01em; }
+  .h2 { font-weight: 850; font-stretch: 75%; letter-spacing: -0.01em; font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.05; }
+  .link { @apply underline decoration-1; }
+  .label { @apply font-mono text-[0.875rem] leading-[1.7] text-mute; }
+
+  /* Banner: invisible at the top of the page, frosted once scrolled (classes set in Header.astro) */
+  .banner { border-bottom: 1px solid transparent; transition: background-color 0.25s, border-color 0.25s; }
+  .banner.lifted {
+    background: color-mix(in srgb, var(--color-bg) 70%, transparent);
+    backdrop-filter: blur(12px);
+    border-color: var(--color-line);
+  }
+  /* An open menu needs a solid background to stay readable */
+  .banner:has(details[open]) { background: var(--color-bg); border-color: var(--color-line); }
+  /* On the homepage and event pages the name only appears once the large title has scrolled away */
+  .js .banner.reveal:not(.scrolled) .banner-name { opacity: 0; visibility: hidden; }
+  .banner-name { transition: opacity 0.25s, visibility 0.25s, color 0.15s; }
+
+  /* The hidden copy reserves the bold width, so items do not shift when the current one changes */
+  .nav-link { @apply inline-flex flex-col items-center whitespace-nowrap py-1 text-mute; }
+  .nav-link::before { content: attr(data-label); height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
+  .nav-link[aria-current] { @apply font-bold text-main; }
+  .chevron { width: 0.6em; transition: transform 0.25s; }
+  details[open] > summary .chevron { transform: rotate(180deg); }
+  .nav-mark {
+    position: absolute; bottom: 0; left: 0; width: 1px; height: 2px;
+    background: var(--color-main); transform-origin: left; opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.3, 0.8, 0.3, 1), opacity 0.25s;
+  }
+}
